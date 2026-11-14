@@ -1,0 +1,1 @@
+{ "name": "prompt-enhancer", "version": "0.1.0", "description": "Rewrites each typed prompt into a clearer, more specific one before Claude reads it; toggle with /enhance", "license": "MIT" }
