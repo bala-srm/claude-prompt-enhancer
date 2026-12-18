@@ -1,1 +1,7 @@
-{ "name": "prompt-enhancer", "version": "0.1.0", "description": "Rewrites each typed prompt into a clearer, more specific one before Claude reads it; toggle with /enhance", "license": "MIT" }
+{
+  "name": "prompt-enhancer",
+  "version": "0.1.1",
+  "description": "A toggle above the prompt that rewrites each prompt into a clear, structured, detailed one before Claude sees it",
+  "types": "./types/index.d.ts",
+  "license": "MIT"
+}

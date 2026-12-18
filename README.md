@@ -1,6 +1,6 @@
 # Prompt Enhancer for Claude Code
 
-A Claude Code mod that rewrites each prompt you type into a clearer, more specific one before Claude reads it. It makes the goal explicit, adds the obvious success criteria, fixes typos, and lists real ambiguities as short "Clarify if unsure" notes instead of guessing. Your names, file paths and code are kept exactly as typed, and Claude also receives your original wording alongside the rewrite.
+A Claude Code mod that adds an **ENHANCE PROMPT** button above the prompt. While it is on, each prompt you type is rewritten into a clearer, better structured one before Claude reads it. The rewrite is told to keep your intent, names, file paths and code exactly as typed.
 
 ## Install
 
@@ -22,11 +22,12 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 
 ## Use
 
-- On by default. Every prompt of 5 or more words is rewritten with Haiku before it reaches Claude; a "Prompt enhanced" notice shows for 2 seconds.
-- `/enhance off` turns it off, `/enhance on` turns it back on, `/enhance` shows the current state. The setting persists across sessions.
-- Skipped: prompts under 5 words, slash commands, `!` shell lines, and messages sent while a turn is running. If the rewrite fails, your prompt goes through unchanged.
+- Off by default. Click **ENHANCE PROMPT** above the prompt, or type `/enhance`, to switch it on or off. Each new session starts with it off.
+- While it is on, every prompt of 5 or more words is rewritten with Haiku before it reaches Claude; a "Prompt enhanced" notice shows for 2 seconds.
+- Claude receives only the rewrite, not your original wording.
+- Skipped: prompts under 5 words and slash commands. If the rewrite fails, your prompt is sent as typed.
 
-Each rewrite is one small Haiku call and counts toward your session's cost.
+Each rewrite is one small Haiku call and counts toward your usage.
 
 ## License
 
