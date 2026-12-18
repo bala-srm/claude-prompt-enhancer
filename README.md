@@ -7,7 +7,7 @@ A Claude Code mod that adds an **ENHANCE PROMPT** button above the prompt. While
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install prompt-enhancer --marketplace bala-srm/claude-prompt-enhancer
+/plugin install prompt-enhancer-toggle --marketplace bala-srm/claude-prompt-enhancer
 ```
 
 Answer `y` to add the marketplace, then press Enter to pick the user scope.
@@ -15,7 +15,7 @@ Answer `y` to add the marketplace, then press Enter to pick the user scope.
 From a shell:
 
 ```
-claude plugin install prompt-enhancer --marketplace bala-srm/claude-prompt-enhancer
+claude plugin install prompt-enhancer-toggle --marketplace bala-srm/claude-prompt-enhancer
 ```
 
 In the desktop app, where `/plugin` does not run: click + next to the prompt box, then Plugins, Add marketplace with `bala-srm/claude-prompt-enhancer`, then Add plugin.

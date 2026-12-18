@@ -12,8 +12,8 @@ const BRAND = {
   white: '#FFFFFF',
 } as const
 
-const isOn = atom({ plugin: 'prompt-enhancer', key: 'isOn' } as const, false)
-const isBusy = atom({ plugin: 'prompt-enhancer', key: 'isBusy' } as const, false)
+const isOn = atom({ plugin: 'prompt-enhancer-toggle', key: 'isOn' } as const, false)
+const isBusy = atom({ plugin: 'prompt-enhancer-toggle', key: 'isBusy' } as const, false)
 
 const MIN_WORDS = 5
 const TOAST_MS = 2000

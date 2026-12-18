@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 const BAND = {
-  plugin: 'prompt-enhancer',
+  plugin: 'prompt-enhancer-toggle',
   component: 'AbovePrompt',
   props: {
     hasSurvey: false,

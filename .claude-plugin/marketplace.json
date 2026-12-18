@@ -1,5 +1,5 @@
 {
   "name": "claude-prompt-enhancer",
   "owner": { "name": "bala-srm" },
-  "plugins": [{ "name": "prompt-enhancer", "source": "./" }]
+  "plugins": [{ "name": "prompt-enhancer-toggle", "source": "./" }]
 }

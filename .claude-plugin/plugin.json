@@ -1,5 +1,5 @@
 {
-  "name": "prompt-enhancer",
+  "name": "prompt-enhancer-toggle",
   "version": "0.1.3",
   "description": "A toggle above the prompt that rewrites each prompt into a clear, structured, detailed one before Claude sees it",
   "types": "./types/index.d.ts",

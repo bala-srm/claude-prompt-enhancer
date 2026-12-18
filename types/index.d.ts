@@ -1,5 +1,5 @@
 declare module 'claude-code' {
   interface PluginState {
-    'prompt-enhancer': { isOn: boolean; isBusy: boolean }
+    'prompt-enhancer-toggle': { isOn: boolean; isBusy: boolean }
   }
 }
