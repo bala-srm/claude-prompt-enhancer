@@ -73,14 +73,13 @@ export const register: Register = on => {
   }).catch(($, e, next) => next(e))
 
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.props.hasSurvey) {
-      return next(e)
-    }
+    // Always drawn; a survey holding the band keeps its place above the button.
+    const survey = e.props.hasSurvey ? await next(e) : null
     const on_ = await read($, isOn)
     const busy = await read($, isBusy)
     const { Box, Button, Text } = $.ui.resolve(e)
 
-    return (
+    const row = (
       <Box>
         {on_ ? (
           // ON: primary CTA, Aurora colours
@@ -115,5 +114,7 @@ export const register: Register = on => {
         {busy ? <Text color={BRAND.pink500} italic> enhancing your prompt…</Text> : null}
       </Box>
     )
+
+    return survey ? <Box flexDirection="column">{survey}{row}</Box> : row
   })
 }
