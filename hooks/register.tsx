@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { Register } from 'claude-code'
+import type { EngineInterface, Register } from 'claude-code'
 
 // Button colours. Mid-tone violets read on both light and dark backgrounds, so one
 // style serves both modes.
@@ -28,18 +28,28 @@ Rules:
 - A short or simple prompt stays short. Do not pad it.
 - Do NOT answer or carry out the prompt. Output only the rewritten prompt, with no preamble, quotes or commentary.`
 
+// $.state is this session's; $.store carries the setting into the next one.
+const toggle = async ($: EngineInterface) => {
+  const now = await update($, isOn, v => !v)
+  await $.store.set('isOn', now)
+
+  return now
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'enhance',
       description: 'Turn automatic prompt enhancement on or off',
     })
+    const saved = (await $.store.get('isOn')) === true
+    await update($, isOn, () => saved)
 
     return next(e)
   })
 
   on('command.run', { command: 'enhance' }, async $ => {
-    const now = await update($, isOn, v => !v)
+    const now = await toggle($)
 
     return { text: `Prompt enhancer ${now ? 'on' : 'off'}.` }
   })
@@ -91,7 +101,7 @@ export const register: Register = on => {
             paddingX={1}
             hover={{ borderColor: BRAND.ember400 }}
           >
-            <Button key="toggle" onPress={() => update($, isOn, v => !v)}>
+            <Button key="toggle" onPress={() => toggle($)}>
               <Text color={BRAND.ember400} mono weight="semibold">✦</Text>
               <Text color={BRAND.white} mono weight="semibold"> ENHANCE PROMPT · ON</Text>
             </Button>
@@ -105,7 +115,7 @@ export const register: Register = on => {
             paddingX={1}
             hover={{ borderColor: BRAND.pink400 }}
           >
-            <Button key="toggle" onPress={() => update($, isOn, v => !v)}>
+            <Button key="toggle" onPress={() => toggle($)}>
               <Text color={BRAND.violet300} mono weight="semibold">✦</Text>
               <Text color={BRAND.violet300} mono weight="semibold"> ENHANCE PROMPT · OFF</Text>
             </Button>

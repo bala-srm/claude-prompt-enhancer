@@ -23,7 +23,7 @@ In the desktop app, where `/plugin` does not run: click + next to the prompt box
 ## Use
 
 - The button is always shown above the prompt and reads **ON** or **OFF**. Installed at the user scope, it loads in every new Claude Code session, in every project.
-- Off by default. Click **ENHANCE PROMPT** above the prompt, or type `/enhance`, to switch it on or off. Each new session starts with it off.
+- Off when first installed. Click **ENHANCE PROMPT** above the prompt, or type `/enhance`, to switch it on or off. Your last setting is remembered, so new sessions start the way you left it. Sessions already open keep their own setting.
 - While it is on, every prompt of 5 or more words is rewritten with Haiku before it reaches Claude; a "Prompt enhanced" notice shows for 2 seconds.
 - Claude receives only the rewrite, not your original wording.
 - Skipped: prompts under 5 words and slash commands. If the rewrite fails, your prompt is sent as typed.
